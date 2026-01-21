@@ -1,16 +1,18 @@
-const verificar = (string) =>{
+const tirar = require("../mascara/tirar")
 
-    string.includes(".")
-    string.includes("-")
+const verificar = (texto) =>{
+    if(texto === null || texto === undefined){
+    return false
+    }
 
-    const array = string.split('')
+    const textoLimpo = tirar(texto)
 
-    if(array.lenght === 12){
-        return "cpf"
-    }else if(array.length === 14){
-        return "cnpj"
+    if(textoLimpo.length === 11){
+        return "CPF"
+    }else if(textoLimpo.length === 14){
+        return "CNPJ"
     }else{
-        return "forma invalida"
+        return false
     }
 }
 

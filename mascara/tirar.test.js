@@ -3,7 +3,7 @@ var tirar = require("./tirar.js");
 test("cpf/cnpj valido com mascara", () => {
   expect(tirar("112.113.114-15")).toBe("11211311415");
   expect(tirar("12.113.114/0001-15")).toBe("12113114000115");
-  expect(tirar("12.113.1BA/0001-15")).toBe("121131AB000115");
+  expect(tirar("12.113.1AB/0001-15")).toBe("121131AB000115");
   expect(tirar("12.113.1ab/0001-15")).toBe("121131AB000115");
 });
 
@@ -17,8 +17,8 @@ test("cpf/cnpj invalido com mascara", () => {
 });
 
 test("cpf undefined", () => {
-  expect(tirar(undefined)).toBeUndefined();
-  expect(tirar(null)).toBeNull(null);
+  expect(tirar(undefined)).toBe(false);
+  expect(tirar(null)).toBe(false);
 });
 
 test("cpf vazio", () => {
