@@ -20,4 +20,7 @@ test("poucos caracteres", () => {
 test("null ou undefined", () => {
   expect(verificar(null)).toBe(false);
   expect(verificar(undefined)).toBe(false);
+  expect(verificar("")).toBe(false);
+  expect(verificar("           ")).toBe(false);
+  expect(verificar("              ")).toBe(false);
 });
